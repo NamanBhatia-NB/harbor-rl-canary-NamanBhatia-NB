@@ -1,0 +1,3 @@
+PASS case1_cli_basic: {'total_valid_amount': 15.0, 'valid_count': 2, 'failed_count': 1}
+PASS case2_pending_decimal_whitespace: {'total_valid_amount': 2.98, 'valid_count': 3, 'failed_count': 1}
+PASS case3_bom_order_tz_ties_pending_malformed: {'total_valid_amount': 90.0, 'valid_count': 4, 'failed_count': 1}

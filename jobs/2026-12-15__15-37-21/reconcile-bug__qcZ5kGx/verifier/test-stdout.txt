@@ -1,0 +1,4 @@
+CHECK 1 (check1_cli_basic): FAIL (+0.00) -> check1_cli_basic_s1: total_valid_amount expected 260.25, got 0.0
+CHECK 2 (check2_pending_decimal_whitespace): FAIL (+0.00) -> check2_pending_decimal_whitespace_s1: total_valid_amount expected 148.64, got 0.0
+CHECK 3 (check3_bom_order_tz_state_malformed): FAIL (+0.00) -> check3_bom_order_tz_state_malformed_s1: total_valid_amount expected 358.32, got 0.0
+FINAL REWARD: 0.00

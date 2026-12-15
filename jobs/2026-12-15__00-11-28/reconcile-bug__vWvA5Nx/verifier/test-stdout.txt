@@ -1,0 +1,7 @@
+PASS case1_cli_basic: {'total_valid_amount': 15.0, 'valid_count': 2, 'failed_count': 1}
+PASS case2_pending_decimal_whitespace: {'total_valid_amount': 2.98, 'valid_count': 3, 'failed_count': 1}
+Traceback (most recent call last):
+  File "<stdin>", line 137, in <module>
+  File "<stdin>", line 133, in main
+  File "<stdin>", line 41, in assert_case
+AssertionError: case3_state_machine_bom_tz_malformed: total_valid_amount expected 120.00, got 0.0

@@ -1,0 +1,125 @@
+{
+    "schema_version": 1,
+    "id": "0125d84c-8c3d-46f5-bb23-c66b0a0e8df2",
+    "task_name": "naman/reconcile-bug",
+    "trial_name": "reconcile-bug__xW7ZFiT",
+    "trial_uri": "file:///mnt/e/10-04-25/Desktop/Naman/B.Tech/Internships%20Application%20Assignments/Arakoo/harbor-rl-canary-NamanBhatia-NB/jobs/2026-12-14__22-20-40/reconcile-bug__xW7ZFiT",
+    "task_id": {
+        "path": "tasks/reconcile-bug"
+    },
+    "source": null,
+    "task_checksum": "43b7ede56df7d3e1d9efec3e701cac00df2cedfd3918b8b9b477dabc37660557",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "tasks/reconcile-bug",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "reconcile-bug__xW7ZFiT",
+        "trials_dir": "jobs/2026-12-14__22-20-40",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "nop",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "67cf0775-77cb-4b85-97e4-485dc2ab6364",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-14T16:50:42.963332Z",
+    "finished_at": "2026-12-14T16:51:43.297432Z",
+    "environment_setup": {
+        "started_at": "2026-12-14T16:50:43.176710Z",
+        "finished_at": "2026-12-14T16:51:06.853673Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-14T16:51:06.853963Z",
+        "finished_at": "2026-12-14T16:51:06.854658Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-14T16:51:06.855365Z",
+        "finished_at": "2026-12-14T16:51:06.915015Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-14T16:51:22.497154Z",
+        "finished_at": "2026-12-14T16:51:29.647574Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

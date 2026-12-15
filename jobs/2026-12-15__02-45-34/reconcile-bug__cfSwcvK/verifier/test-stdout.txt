@@ -1,0 +1,10 @@
+  PASS check1_cli_basic_s1: {'total_valid_amount': 248.5, 'valid_count': 5, 'failed_count': 2}
+  PASS check1_cli_basic_s2: {'total_valid_amount': 202.5, 'valid_count': 4, 'failed_count': 4}
+CHECK 1 (check1_cli_basic): PASS (+0.20)
+  PASS check2_pending_decimal_whitespace_s1: {'total_valid_amount': 270.4, 'valid_count': 6, 'failed_count': 2}
+  PASS check2_pending_decimal_whitespace_s2: {'total_valid_amount': 190.6, 'valid_count': 6, 'failed_count': 3}
+CHECK 2 (check2_pending_decimal_whitespace): PASS (+0.30)
+  PASS check3_bom_order_tz_state_malformed_s1: {'total_valid_amount': 256.43, 'valid_count': 5, 'failed_count': 5}
+  PASS check3_bom_order_tz_state_malformed_s2: {'total_valid_amount': 275.67, 'valid_count': 5, 'failed_count': 5}
+CHECK 3 (check3_bom_order_tz_state_malformed): PASS (+0.50)
+FINAL REWARD: 1.00

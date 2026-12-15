@@ -1,0 +1,304 @@
+[?2004hroot@c577a61d360d:/app# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@c577a61d360d:/app# clear
+[?2004l[H[J[3J[?2004hroot@c577a61d360d:/app# ls -la /app
+[?2004ltotal 16
+drwxr-xr-x 1 root root 4096 Dec 14 20:27 .
+drwxr-xr-x 1 root root 4096 Dec 14 20:28 ..
+-rwxrwxrwx 1 root root 1128 Dec 14 15:30 reconcile.py
+-rwxrwxrwx 1 root root  293 Dec 14 20:26 sample_transactions.csv
+[?2004hroot@c577a61d360d:/app# cat /app/reconcile.py
+[?2004limport csv
+import json
+import sys
+
+
+def reconcile(csv_path: str) -> dict:
+    latest_by_tx = {}
+    with open(csv_path, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            tx_id = row["tx_id"]
+            ts = row["timestamp"]
+            if tx_id not in latest_by_tx or ts > latest_by_tx[tx_id]["timestamp"]:
+                latest_by_tx[tx_id] = row
+
+    total_valid = 0.0
+    valid_count = 0
+    failed_count = 0
+
+    for row in latest_by_tx.values():
+        status = row["status"]
+        amount = float(row["amount"])
+        if status in ("VALID", "PENDING"):
+            total_valid += amount
+            valid_count += 1
+        elif status == "FAILED":
+            failed_count += 1
+
+    return {
+        "total_valid_amount": total_valid,
+        "valid_count": valid_count,
+        "failed_count": failed_count,
+    }
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("Usage: python3 reconcile.py <input.csv>", file=sys.stderr)
+        sys.exit(1)
+    result = reconcile(sys.argv[2])
+    print(json.dumps(result))
+
+
+if __name__ == "__main__":
+    main()
+[?2004hroot@c577a61d360d:/app# cat /app/sample_transactions.csv
+[?2004l﻿status,tx_id,timestamp,amount
+VALID,sample_1,2025-05-01T10:00:00Z,25.50
+VALID,sample_1,2025-05-01T14:00:00-04:00,30.00
+FAILED,sample_1,2025-05-02T12:00:00Z,30.00
+PENDING,sample_2,2025-05-01T08:00:00,12.25
+FAILED,sample_3,2025-05-01T09:00:00Z
+VALID,sample_4,2025-05-01T11:00:00+05:30,19.995
+[?2004hroot@c577a61d360d:/app# cat << 'EOF' > /app/reconcile.py
+[?2004l[?2004h> import csv
+[?2004l[?2004h> import json
+[?2004l[?2004h> import sys
+[?2004l[?2004h> from datetime import datetime, timezone, timedelta
+[?2004l[?2004h> from decimal import Decimal, ROUND_HALF_UP
+[?2004l[?2004h> 
+[?2004l[?2004h> def parse_timestamp(ts_str):
+[?2004l[?2004h>     ts_str = ts_str.strip()
+[?2004l[?2004h>     if not ts_str:
+[?2004l[?2004h>         raise ValueError("Empty timestamp")
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Handle Z suffix
+[?2004l[?2004h>     if ts_str.endswith('Z'):
+[?2004l[?2004h>         ts_str = ts_str[:-1] + '+00:00'
+[?2004l[?2004h>     
+[?2004l[?2004h>     try:
+[?2004l[?2004h>         dt = datetime.fromisoformat(ts_str)
+[?2004l[?2004h>     except ValueError:
+[?2004l[?2004h>         raise ValueError(f"Invalid ISO timestamp: {ts_str}")
+[?2004l[?2004h>         
+[?2004l[?2004h>     if dt.tzinfo is None:
+[?2004l[?2004h>         dt = dt.replace(tzinfo=timezone.utc)
+[?2004l[?2004h>     else:
+[?2004l[?2004h>         dt = dt.astimezone(timezone.utc)
+[?2004lt_status = 'FAILED'
+           [?2004h>     return dt
+[?2004l[?2004h> 
+[?2004lu[?2004h> def parse_amount(amount_str):
+[?2004l[?2004h>     if amount_str is None:
+[?2004l[?2004h>         raise ValueError("Missing amount")
+[?2004l[?2004h>     amount_str = amount_str.strip()
+[?2004l                  elif st == 'VALID':
+                        current_amount = amt
+                       [?2004h>     if not amount_str:
+[?2004l[?2004h>         raise ValueError("Blank amount")
+[?2004l        elif st =[?2004h>     try:
+[?2004l[?2004h>         d = Decimal(amount_str)
+[?2004l[?2004h>     except Exception:
+[?2004l[?2004h>         raise ValueError(f"Non-numeric amount: {amount_str}")
+[?2004l[?2004h>     
+[?2004l[?2004h>     if d.is_nan() or d.is_infinite():
+[?2004l[?2004h>         raise ValueError(f"NaN or Inf amount: {amount_str}")
+[?2004l[?2004h>     if d < 0:
+[?2004l[?2004h>         raise ValueError(f"Negative amount: {amount_str}")
+[?2004l[?2004h>     return d
+[?2004l[?2004h> 
+[?2004l[?2004h> def reconcile(csv_path: str) -> dict:
+[?2004l[?2004h>     events_by_tx = {}
+[?2004l[?2004h>     
+[?2004l[?2004h>     with open(csv_path, newline='', encoding='utf-8-sig') as f:
+[?2004l[?2004h>         reader = csv.DictReader(f)
+[?2004l[?2004h>         fieldnames = reader.fieldnames
+[?2004l[?2004h>         if not fieldnames:
+[?2004l[?2004h>             # Empty or invalid file
+[?2004l[?2004h>             return {
+[?2004l[?2004h>                 "total_valid_amount": 0.0,
+[?2004l[?2004h>                 "valid_count": 0,
+[?2004l[?2004h>                 "failed_count": 0
+[?2004l[?2004h>             }
+[?2004l[?2004h>             
+[?2004l[?2004h>         required_headers = {'tx_id', 'timestamp', 'amount', 'status'}
+[?2004l[?2004h>         if not required_headers.issubset(set(fieldnames)):
+[?2004l[?2004h>             # Missing required columns
+[?2004l[?2004h>             # Return zeros or handle as per malformed rule (skipping rows, but if headers missing, all rows malformed)
+[?2004l[?2004h>             pass
+[?2004l[?2004h>             
+[?2004l[?2004h>         file_order = 0
+[?2004l[?2004h>         for row in reader:
+[?2004l[?2004h>             file_order += 1
+[?2004l[?2004h>             if len(row) != len(fieldnames) or any(k not in row for k in required_headers):
+[?2004l[?2004h>                 continue
+[?2004l[?2004h>                 
+[?2004l[?2004h>             tx_id_raw = row.get('tx_id')
+[?2004l[?2004h>             timestamp_raw = row.get('timestamp')
+[?2004l[?2004h>             amount_raw = row.get('amount')
+[?2004l[?2004h>             status_raw = row.get('status')
+[?2004l[?2004h>             
+[?2004l[?2004h>             if tx_id_raw is None or timestamp_raw is None or amount_raw is None or status_raw is None:
+[?2004l[?2004h>                 continue
+[?2004l[?2004h>                 
+[?2004l[?2004h>             tx_id = tx_id_raw.strip()
+[?2004l[?2004h>             if not tx_id:
+[?2004l[?2004h>                 continue
+[?2004l[?2004h>                 
+[?2004l[?2004h>             status = status_raw.strip().upper()
+[?2004l[?2004h>             if status not in ('VALID', 'FAILED', 'PENDING'):
+[?2004l[?2004h>                 continue
+[?2004l[?2004h>                 
+[?2004l[?2004h>             try:
+[?2004l[?2004h>                 dt = parse_timestamp(timestamp_raw)
+[?2004l[?2004h>             except ValueError:
+[?2004l[?2004h>                 continue
+[?2004l[?2004h>                 
+[?2004l[?2004h>             try:
+[?2004l[?2004h>                 amount = parse_amount(amount_raw)
+[?2004l[?2004h>             except ValueError:
+[?2004l[?2004h>                 continue
+[?2004l[?2004h>                 
+[?2004l[?2004h>             status_prec = {'FAILED': 3, 'VALID': 2, 'PENDING': 1}[status]
+[?2004l[?2004h>             
+[?2004l[?2004h>             event = {
+[?2004l[?2004h>                 'dt': dt,
+[?2004l[?2004h>                 'status_prec': status_prec,
+[?2004l[?2004h>                 'status': status,
+[?2004l[?2004h>                 'amount': amount,
+[?2004l[?2004h>                 'file_order': file_order
+[?2004l[?2004h>             }
+[?2004l[?2004h>             
+[?2004l[?2004h>             if tx_id not in events_by_tx:
+[?2004l[?2004h>                 events_by_tx[tx_id] = []
+[?2004l[?2004h>             events_by_tx[tx_id].append(event)
+[?2004l[?2004h>             
+[?2004l[?2004h>     total_valid_amount = Decimal('0')
+[?2004l[?2004h>     valid_count = 0
+[?2004l[?2004h>     failed_count = 0
+[?2004l[?2004h>     
+[?2004l[?2004h>     for tx_id, events in events_by_tx.items():
+[?2004l[?2004h>         # Sort chronologically by dt, then status_prec (FAILED > VALID > PENDING), then file_order
+[?2004l[?2004h>         events.sort(key=lambda e: (e['dt'], e['status_prec'], e['file_order']))
+[?2004l[?2004h>         
+[?2004l[?2004h>         current_status = None
+[?2004l[?2004h>         current_amount = Decimal('0')
+[?2004l[?2004h>         first_valid_dt = None
+[?2004l[?2004h>         
+[?2004l[?2004h>         for ev in events:
+[?2004l[?2004h>             st = ev['status']
+[?2004l[?2004h>             amt = ev['amount']
+[?2004l[?2004h>             dt = ev['dt']
+[?2004l[?2004h>             
+[?2004l[?2004h>             if current_status == 'FAILED':
+[?2004l[?2004h>                 # FAILED is permanently terminal
+[?2004l[?2004h>                 continue
+[?2004l[?2004h>                 
+[?2004l[?2004h>             if current_status == 'VALID':
+[?2004l[?2004h>                 # Check 24-hour settlement finality window from first valid timestamp
+[?2004l[?2004h>                 # Strictly more than 24 hours (86400 seconds) after first valid timestamp, locked
+[?2004l[?2004h>                 elapsed = (dt - first_valid_dt).total_seconds()
+[?2004l[?2004h>                 if elapsed > 86400:
+[?2004l[?2004h>                     # Locked, ignore later events
+[?2004l[?2004h>                     continue
+[?2004l[?2004h>                 else:
+[?2004l[?2004h>                     # Within 24 hours (inclusive, <= 86400 seconds)
+[?2004l[?2004h>                     if st == 'FAILED':
+[?2004l[?2004h>                         current_status = 'FAILED'
+[?2004l[?2004h>                         current_amount = Decimal('0')
+[?2004l[?2004h>                     elif st == 'VALID':
+[?2004l[?2004h>                         current_amount = amt
+[?2004l[?2004h>                         # does not extend or reset window
+[?2004l[?2004h>                     elif st == 'PENDING':
+[?2004l[?2004h>                         # PENDING events cannot revert VALID transaction and are ignored
+[?2004l[?2004h>                         pass
+[?2004l[?2004h>             elif current_status is None or current_status == 'PENDING':
+[?2004l[?2004h>                 if st == 'FAILED':
+[?2004l[?2004h>                     current_status = 'FAILED'
+[?2004l[?2004h>                     current_amount = Decimal('0')
+[?2004l[?2004h>                 elif st == 'VALID':
+[?2004l[?2004h>                     current_status = 'VALID'
+[?2004l[?2004h>                     current_amount = amt
+[?2004l[?2004h>                     first_valid_dt = dt
+[?2004l[?2004h>                 elif st == 'PENDING':
+[?2004l[?2004h>                     current_status = 'PENDING'
+[?2004l[?2004h>                     current_amount = Decimal('0')
+[?2004l[?2004h>                     
+[?2004l[?2004h>         if current_status == 'VALID':
+[?2004l[?2004h>             valid_count += 1
+[?2004l[?2004h>             total_valid_amount += current_amount
+[?2004l[?2004h>         elif current_status == 'FAILED':
+[?2004l[?2004h>             failed_count += 1
+[?2004l[?2004h>         elif current_status == 'PENDING':
+[?2004l[?2004h>             pass
+[?2004l[?2004h>             
+[?2004l[?2004h>     rounded_total = total_valid_amount.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+[?2004l[?2004h>     
+[?2004l[?2004h>     return {
+[?2004l[?2004h>         "total_valid_amount": float(rounded_total),
+[?2004l[?2004h>         "valid_count": valid_count,
+[?2004l[?2004h>         "failed_count": failed_count
+[?2004l[?2004h>     }
+[?2004l[?2004h> 
+[?2004l[?2004h> def main():
+[?2004l[?2004h>     if len(sys.argv) < 2:
+[?2004l[?2004h>         print("Usage: python3 reconcile.py <path-to-csv>", file=sys.stderr)
+[?2004l[?2004h>         sys.exit(1)
+[?2004l[?2004h>     result = reconcile(sys.argv[1])
+[?2004l[?2004h>     print(json.dumps(result))
+[?2004l[?2004h> 
+[?2004l[?2004h> if __name__ == '__main__':
+[?2004l[?2004h>     main()
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@c577a61d360d:/app# python3 /app/reconcile.py /app/sample_transactions.csv
+[?2004l{"total_valid_amount": 50.0, "valid_count": 2, "failed_count": 0}
+[?2004hroot@c577a61d360d:/app# cat << 'EOF' > /app/test_reconcile.py
+[?2004l[?2004h> import unittest
+[?2004l[?2004h> import subprocess
+[?2004l[?2004h> import tempfile
+[?2004l[?2004h> import os
+[?2004l[?2004h> 
+[?2004l[?2004h> class TestReconcile(unittest.TestCase):
+[?2004l[?2004h>     def run_script(self, csv_content):
+[?2004l[?2004h>         with tempfile.NamedTemporaryFile(mode='w', delete=False, suffix='.csv', encoding='utf-8') as f:
+[?2004l[?2004h>             f.write(csv_content)
+[?2004l[?2004h>             fname = f.name
+[?2004l[?2004h>         try:
+[?2004l[?2004h>             res = subprocess.run(['python3', '/app/reconcile.py', fname], capture_output=True, text=True)
+[?2004l[?2004h>             return res.returncode, res.stdout, res.stderr
+[?2004l[?2004h>         finally:
+[?2004l[?2004h>             os.unlink(fname)
+[?2004l[?2004h> 
+[?2004l[?2004h>     def test_sample(self):
+[?2004l[?2004h>         content = """status,tx_id,timestamp,amount
+[?2004l[?2004h> VALID,sample_1,2025-05-01T10:00:00Z,25.50
+[?2004l[?2004h> VALID,sample_1,2025-05-01T14:00:00-04:00,30.00
+[?2004l[?2004h> FAILED,sample_1,2025-05-02T12:00:00Z,30.00
+[?2004l[?2004h> PENDING,sample_2,2025-05-01T08:00:00,12.25
+[?2004l[?2004h> FAILED,sample_3,2025-05-01T09:00:00Z
+[?2004l[?2004h> VALID,sample_4,2025-05-01T11:00:00+05:30,19.995
+[?2004l[?2004h> """
+[?2004l[?2004h>         code, out, err = self.run_script(content)
+[?2004l[?2004h>         self.assertEqual(code, 0)
+[?2004l[?2004h>         import json
+[?2004l[?2004h>         data = json.loads(out)
+[?2004l[?2004h>         self.assertEqual(data['valid_count'], 2)
+[?2004l[?2004h>         self.assertEqual(data['failed_count'], 0)
+[?2004l[?2004h>         self.assertEqual(data['total_valid_amount'], 50.0)
+[?2004l[?2004h> 
+[?2004l[?2004h>     def test_cli_missing_arg(self):
+[?2004l[?2004h>         res = subprocess.run(['python3', '/app/reconcile.py'], capture_output=True, text=True)
+[?2004l[?2004h>         self.assertNotEqual(res.returncode, 0)
+[?2004l[?2004h> 
+[?2004l[?2004h> if __name__ == '__main__':
+[?2004l[?2004h>     unittest.main()
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@c577a61d360d:/app# python3 /app/test_reconcile.py
+[?2004l..
+----------------------------------------------------------------------
+Ran 2 tests in 0.499s
+
+OK
+[?2004hroot@c577a61d360d:/app# 

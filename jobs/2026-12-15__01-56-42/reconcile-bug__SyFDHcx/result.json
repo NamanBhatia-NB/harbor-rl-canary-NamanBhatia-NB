@@ -1,0 +1,152 @@
+{
+    "schema_version": 1,
+    "id": "ade7b31d-31e3-4025-8bb4-05f66045dffc",
+    "task_name": "naman/reconcile-bug",
+    "trial_name": "reconcile-bug__SyFDHcx",
+    "trial_uri": "file:///mnt/e/10-04-25/Desktop/Naman/B.Tech/Internships%20Application%20Assignments/Arakoo/harbor-rl-canary-NamanBhatia-NB/jobs/2026-12-15__01-56-42/reconcile-bug__SyFDHcx",
+    "task_id": {
+        "path": "tasks/reconcile-bug"
+    },
+    "source": null,
+    "task_checksum": "f392087bac743da4eae54766e69ba800f8143e06b10ab0811db91e0365f1a855",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "tasks/reconcile-bug",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "reconcile-bug__SyFDHcx",
+        "trials_dir": "jobs/2026-12-15__01-56-42",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "gemini/gemini-2.5-flash",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "9a226d75-f0da-4825-9723-5a1b51732ea2",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "gemini-2.5-flash",
+            "provider": "gemini"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 108184,
+        "n_cache_tokens": 71104,
+        "n_output_tokens": 7644,
+        "cost_usd": 0.03236712,
+        "model_usage": {
+            "gemini-3.5-flash-lite": {
+                "n_input_tokens": 108184,
+                "n_cache_tokens": 71104,
+                "n_output_tokens": 7644,
+                "cost_usd": 0.03236712
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 12,
+            "api_request_times_msec": [
+                1415.9777164459229,
+                5405.1337242126465,
+                1499.8154640197754,
+                1615.2899265289307,
+                3697.389602661133,
+                1650.498867034912,
+                4526.143789291382,
+                2933.727979660034,
+                1511.5571022033691,
+                4786.39554977417,
+                1538.4726524353027,
+                1250.2069473266602
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-14T20:34:21.622946Z",
+    "finished_at": "2026-12-14T20:38:50.616546Z",
+    "environment_setup": {
+        "started_at": "2026-12-14T20:34:21.936914Z",
+        "finished_at": "2026-12-14T20:34:49.400002Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-14T20:34:49.400063Z",
+        "finished_at": "2026-12-14T20:36:07.023818Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-14T20:36:07.025730Z",
+        "finished_at": "2026-12-14T20:38:25.239877Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-14T20:38:30.583173Z",
+        "finished_at": "2026-12-14T20:38:38.229060Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}
